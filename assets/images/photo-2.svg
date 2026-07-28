@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="photoBg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#87ceeb"/>
+      <stop offset="100%" style="stop-color:#4169e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#photoBg2)" rx="12"/>
+  <circle cx="120" cy="120" r="40" fill="#e0ffff" opacity="0.8"/>
+  <circle cx="280" cy="140" r="50" fill="#e0ffff" opacity="0.8"/>
+  <path d="M50 260 Q200 200 350 260 L350 300 L50 300 Z" fill="#e0ffff" opacity="0.7"/>
+  <text x="200" y="260" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">家庭照片 2</text>
+</svg>

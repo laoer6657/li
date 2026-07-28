@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="祝妈妈生日快乐 - 一份特别的生日祝福">
+  <title>妈妈，生日快乐！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 爱心飘落Canvas层 -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- 气球装饰层 -->
+  <div class="balloons-container" id="balloonsContainer"></div>
+
+  <!-- 音乐控制按钮 -->
+  <div class="music-control" id="musicControl" title="播放/暂停生日歌">
+    <div class="music-disc" id="musicDisc">
+      <svg viewBox="0 0 60 60" width="60" height="60">
+        <circle cx="30" cy="30" r="28" fill="#333" stroke="#ff6b9d" stroke-width="2"/>
+        <circle cx="30" cy="30" r="8" fill="#ff6b9d"/>
+        <circle cx="30" cy="30" r="3" fill="#fff"/>
+        <circle cx="30" cy="15" r="2" fill="#666"/>
+        <circle cx="30" cy="45" r="2" fill="#666"/>
+      </svg>
+    </div>
+    <div class="music-note" id="musicNote">♪</div>
+  </div>
+
+  <!-- 配置按钮 -->
+  <button class="settings-btn" id="settingsBtn" title="自定义设置">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <!-- 配置面板 -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <h3>自定义设置</h3>
+      <button class="settings-close" id="settingsClose">×</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-item">
+        <label for="settingTitle">主标题</label>
+        <input type="text" id="settingTitle" value="妈妈，生日快乐！">
+      </div>
+      <div class="setting-item">
+        <label for="settingName">称呼</label>
+        <input type="text" id="settingName" value="亲爱的妈妈">
+      </div>
+      <div class="setting-item">
+        <label for="settingAge">年龄</label>
+        <input type="number" id="settingAge" value="50">
+      </div>
+      <div class="setting-item">
+        <label for="settingDate">生日日期</label>
+        <input type="date" id="settingDate">
+      </div>
+      <div class="setting-item">
+        <label for="settingMessage">祝福语</label>
+        <textarea id="settingMessage" rows="5">亲爱的妈妈，今天是您的生日，我想对您说：谢谢您这些年的辛勤付出和无私的爱。您是世界上最伟大的妈妈，愿您永远健康快乐，幸福平安！我爱您！</textarea>
+      </div>
+      <div class="setting-item">
+        <label for="settingFrom">署名</label>
+        <input type="text" id="settingFrom" value="爱您的孩子">
+      </div>
+      <div class="setting-item">
+        <label>上传照片（最多4张）</label>
+        <div class="photo-upload-grid">
+          <div class="photo-upload-item">
+            <input type="file" id="photoUpload1" accept="image/*" class="photo-input">
+            <div class="photo-upload-preview" id="photoPreview1">
+              <span>点击上传</span>
+            </div>
+          </div>
+          <div class="photo-upload-item">
+            <input type="file" id="photoUpload2" accept="image/*" class="photo-input">
+            <div class="photo-upload-preview" id="photoPreview2">
+              <span>点击上传</span>
+            </div>
+          </div>
+          <div class="photo-upload-item">
+            <input type="file" id="photoUpload3" accept="image/*" class="photo-input">
+            <div class="photo-upload-preview" id="photoPreview3">
+              <span>点击上传</span>
+            </div>
+          </div>
+          <div class="photo-upload-item">
+            <input type="file" id="photoUpload4" accept="image/*" class="photo-input">
+            <div class="photo-upload-preview" id="photoPreview4">
+              <span>点击上传</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="save-settings-btn" id="saveSettingsBtn">保存设置</button>
+    </div>
+  </div>
+
+  <!-- 音频元素 -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="" type="audio/mpeg">
+  </audio>
+
+  <!-- 主内容 -->
+  <main class="main-content">
+    <!-- 首屏 Hero 区 -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="cake-container">
+          <img src="assets/images/cake.svg" alt="生日蛋糕" class="cake-image">
+        </div>
+        <h1 class="main-title" id="mainTitle">妈妈，生日快乐！</h1>
+        <div class="age-badge" id="ageBadge">
+          <span class="age-number" id="ageNumber">50</span>
+          <span class="age-text">岁啦</span>
+        </div>
+        <p class="hero-subtitle">愿您的每一天都充满爱与幸福</p>
+        <div class="scroll-hint">
+          <span>向下滑动查看更多祝福</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 祝福文字区 -->
+    <section class="blessing-section">
+      <div class="section-decor left">
+        <img src="assets/images/gift.svg" alt="礼物" class="decor-gift">
+      </div>
+      <div class="section-decor right">
+        <img src="assets/images/gift.svg" alt="礼物" class="decor-gift">
+      </div>
+      <div class="blessing-card">
+        <h2 class="section-title">
+          <span class="title-decoration">❤</span>
+          <span id="greetingName">亲爱的妈妈</span>
+          <span class="title-decoration">❤</span>
+        </h2>
+        <p class="blessing-text" id="blessingText">
+          <span id="typewriterText"></span><span class="cursor">|</span>
+        </p>
+        <p class="blessing-from" id="blessingFrom">—— 爱您的孩子</p>
+      </div>
+    </section>
+
+    <!-- 照片展示区 -->
+    <section class="photo-section">
+      <h2 class="section-title light">
+        <span class="title-decoration">📷</span>
+        温馨回忆
+        <span class="title-decoration">📷</span>
+      </h2>
+      <div class="photo-carousel" id="photoCarousel">
+        <button class="carousel-btn prev" id="prevPhoto">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="photo-frame">
+          <div class="photo-wrapper" id="photoWrapper">
+            <div class="photo-slide">
+              <img src="assets/images/photo-1.svg" alt="照片1" id="photo1">
+            </div>
+            <div class="photo-slide">
+              <img src="assets/images/photo-2.svg" alt="照片2" id="photo2">
+            </div>
+            <div class="photo-slide">
+              <img src="assets/images/photo-3.svg" alt="照片3" id="photo3">
+            </div>
+            <div class="photo-slide">
+              <img src="assets/images/photo-4.svg" alt="照片4" id="photo4">
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn next" id="nextPhoto">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+      <div class="carousel-indicators" id="carouselIndicators">
+        <span class="indicator active" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+        <span class="indicator" data-index="3"></span>
+      </div>
+    </section>
+
+    <!-- 祝福卡片区 -->
+    <section class="cards-section">
+      <h2 class="section-title">
+        <span class="title-decoration">🎁</span>
+        生日祝福卡
+        <span class="title-decoration">🎁</span>
+      </h2>
+      <p class="section-subtitle">点击卡片，查看专属祝福</p>
+      <div class="cards-grid">
+        <div class="wish-card" data-card="0">
+          <div class="card-inner">
+            <div class="card-front front-1">
+              <div class="card-icon">🌟</div>
+              <h3>健康</h3>
+              <p>点击查看</p>
+            </div>
+            <div class="card-back back-1">
+              <p>愿妈妈身体康健，<br/>天天都有好心情，<br/>活力满满！</p>
+            </div>
+          </div>
+        </div>
+        <div class="wish-card" data-card="1">
+          <div class="card-inner">
+            <div class="card-front front-2">
+              <div class="card-icon">💖</div>
+              <h3>快乐</h3>
+              <p>点击查看</p>
+            </div>
+            <div class="card-back back-2">
+              <p>愿妈妈笑口常开，<br/>每一天都幸福快乐，<br/>无忧无虑！</p>
+            </div>
+          </div>
+        </div>
+        <div class="wish-card" data-card="2">
+          <div class="card-inner">
+            <div class="card-front front-3">
+              <div class="card-icon">🌸</div>
+              <h3>美丽</h3>
+              <p>点击查看</p>
+            </div>
+            <div class="card-back back-3">
+              <p>愿妈妈永远年轻美丽，<br/>岁月温柔以待，<br/>芳华永驻！</p>
+            </div>
+          </div>
+        </div>
+        <div class="wish-card" data-card="3">
+          <div class="card-inner">
+            <div class="card-front front-4">
+              <div class="card-icon">🏠</div>
+              <h3>幸福</h3>
+              <p>点击查看</p>
+            </div>
+            <div class="card-back back-4">
+              <p>愿我们一家幸福美满，<br/>团团圆圆，<br/>和和美美！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p class="footer-date" id="footerDate">2026年7月27日</p>
+        <p class="footer-message">妈妈，生日快乐，我们永远爱您！</p>
+        <div class="footer-hearts">
+          <span>❤️</span><span>💗</span><span>💖</span><span>💕</span><span>💝</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 照片放大预览模态框 -->
+  <div class="photo-modal" id="photoModal">
+    <span class="modal-close" id="modalClose">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
